@@ -1,0 +1,17 @@
+erDiagram
+    orders ||--|{ menus: "메뉴가 주문된다"
+
+    orders {
+        integer order_id PK "자동 번호(indentity)"
+        integer menu_id  FK "NOT NULL, menus 참조"
+        integer quantity    "NOT NULL, 기본값 1, CHECK 0초과"
+        timestamp ordered_at "NOT NULL, 기본값 now()" 
+    }
+
+    menus {
+        integer     menu_id PK "자동 번호 (identity)"
+        varchar(50) menu_name  "UNIQUE NOT NULL"
+        varchar(20) category   "NOT NULL, 커피/음료/디저트"
+        integer     price      "NOT NULL, CHECK 0 초과" 
+    }
+

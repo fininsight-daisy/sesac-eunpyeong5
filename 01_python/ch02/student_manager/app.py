@@ -17,6 +17,7 @@ def main():
     print()
     rp.print_ranking(stats.calc_ranking(students))
 
+
     # 3. 과목별 평균 
     print("=== 과목별 평균 ===")
     for subject in ['수학', '영어', '과학']:
