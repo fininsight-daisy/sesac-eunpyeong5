@@ -104,7 +104,7 @@ order by 고객수 desc, c.signup_channel;
 
 -- 7. 계좌개설 성공 이벤트가 한 번도 없는 고객 수 (조건을 on에 둠)
 -- 출력컬럼: 고객_수
-select 
+select count(*) as 고객_수
 from finance.customers c 
 left join finance.signup_events e 
    on e.customer_id = c.customer_id
@@ -112,14 +112,31 @@ left join finance.signup_events e
    and e.status = '성공'               -- 1. 해당 조건을 충족하지 못하는 모든 이벤트행은 전부 null로 채움
 where e.event_id is null;             -- 2. event_id가 null인 데이터만 다시 필터링
 
-
-
+select *
+from finance.customers c 
+left join finance.signup_events e 
+   on e.customer_id = c.customer_id
+   and e.step_name = '계좌개설'
+   and e.status = '성공';
 
 
 
 -- 8. 실패 사유별 건수 상위 5개 
 -- 출력컬럼: fail_reason, 실패사유_건수
+select fail_reason, count(*)
+from finance.signup_events
+where fail_reason is not null
+group by fail_reason
+order by count(*) DESC
+limit 5; -- 취소 포함
 
+
+select fail_reason, count(*)
+from finance.signup_events
+where status = '실패'
+group by fail_reason
+order by count(*) DESC
+limit 5;
 
 
 
